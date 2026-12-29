@@ -12,7 +12,7 @@
   },
   "files": [
     "dist",
-    "README.ko.md",
+    "README.en.md",
     "SECURITY.md",
     "ARCHITECTURE.md",
     "CHANGELOG.md"
