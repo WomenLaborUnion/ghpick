@@ -1,0 +1,31 @@
+name: Publish approved release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version to publish
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    environment: npm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - run: test "$EXPECTED" = "$(node -p 'require("./package.json").version')"
+        env:
+          EXPECTED: ${{ inputs.version }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm lint && pnpm test
+      - run: bash test/package.sh
+      - run: npm publish ./*.tgz --access public --provenance

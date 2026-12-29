@@ -1,0 +1,46 @@
+{
+  "name": "ghpick",
+  "version": "0.1.0",
+  "description": "Repository-aware Git and GitHub CLI accounts",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "ghpick": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.ko.md",
+    "SECURITY.md",
+    "ARCHITECTURE.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "pnpm build && vitest run",
+    "format": "prettier --write src test package.json",
+    "prepack": "npm run build",
+    "changeset": "changeset"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.1",
+    "commander": "^14.0.3",
+    "proper-lockfile": "^4.1.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^22.20.8",
+    "@types/proper-lockfile": "^4.1.4",
+    "eslint": "^9.39.5",
+    "execa": "^10.2.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  }
+}
